@@ -1,3 +1,174 @@
-body {
-    background-color: skyblue;
+@import url('https://fonts.googleapis.com/css2?family=Akshar:wght@300..700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400..700&display=swap');
+
+
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scrollbar-width: none;
+}
+
+html::-webkit-scrollbar {
+    display: none;
+}
+
+body{
+    font-family: "Akshar", sans-serif;
+}
+
+/* HEADER */
+header{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1vh 2vw;
+    box-shadow: 0 4px 4px rgba(0, 0, 0, 0.25);
+    position:sticky;
+    top:0;
+    background-color: white;
+}
+
+.logo{
+    display: flex;
+    justify-content: center;
+}
+
+.btn-reserver{
+    padding: 15px 25px;
+    background-color: #7f5609a1;
+    color:white;
+    text-transform:uppercase;
+    letter-spacing: 1px;
+    font-size: 1.2rem;
+    border-radius: 10px;
+    text-decoration: none;
+}
+
+/* FOOTER */
+footer{
+    background-color: #7f5609a1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap:2vh;
+    padding: 2vh;
+    color:white;
+}
+
+.footer_content{
+    display: flex;
+    gap:15vw;
+}
+
+.infos, .horaires{
+    display: flex;
+    flex-direction: column;
+    gap:1vh;
+}
+
+
+.infos_content img{
+    height: 1rem;
+}
+
+.infos_content, .infos_content a{
+    color:white;
+    line-height: 1.5;
+    text-decoration: none;
+}
+
+.infos_content{
+    display: flex;
+    gap:1vw;
+}
+
+/* TITLES */
+
+h1{
+    font-size: 9rem;
+    color:white;
+    text-shadow: 0 4px 4px rgba(0, 0, 0, 0.10);
+    font-weight: 100;
+}
+
+h2{
+    font-family: "Dancing Script", cursive;
+    font-size: 4rem;
+    color:white;
+    font-weight: 200;
+}
+
+h3{
+    font-size: 3rem;
+    color:#7F5609;
+    font-weight: 200;
+    text-transform: uppercase;
+}
+
+/* SECTION ACCUEIL */
+
+.accueil{
+    height: 100vh;
+    background-image: url(/images/salle_reception.png);
+    background-size : cover;
+    background-repeat:no-repeat;
+    background-position:20%;
+}
+
+.popup{
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding-top: 20vh;
+    gap:2vh;
+}
+
+.popup img{
+    width: 8%;
+    height: auto;
+}
+
+/* SECTION PRESENTATION */
+
+.presentation, .cuisine{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin: 10vh 10vw;
+    gap:4vh;
+}
+
+.img-content{
+    border-radius: 10px;
+    display: flex;
+    justify-content: center;
+}
+
+.text-content{
+    display: flex;
+    flex-direction: column;
+    gap:2vh;
+}
+
+.text-content p{
+    font-size: 1.5rem;
+    line-height:3;
+    color:#7F5609;
+    text-align: justify;
+}
+
+/* SECTION CUISINE */
+
+#plat{
+    width:60%;
+    height: auto;
+}
+
+.text-content h3{
+    text-align: center;
 }

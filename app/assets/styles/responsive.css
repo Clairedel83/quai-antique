@@ -1,0 +1,61 @@
+/* RESPONSIVE TABLETTE */
+@media (width >768px){
+
+}
+
+/* RESPONSIVE DESKTOP */
+@media (width >= 1024px){
+    main {
+        display: flex;
+        flex-direction: column;
+    }
+
+    p, a{
+        font-weight: 200;
+    }
+
+    .btn-reserver{
+        padding:10px 15px;
+    }
+
+    h1{
+        font-size: 6rem;
+    }
+
+    h2{
+        font-size: 3rem;
+    }
+
+    h3{
+        font-size: 2rem;
+    }
+
+    .popup img{
+        width: 4%;
+    }
+
+    .presentation, .cuisine{
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .cuisine {
+        margin-top: 20vh;
+    }
+
+    .text-content p{
+        font-size: 1rem;
+        line-height: 2;
+    }
+
+    #chef{
+        width:60%;
+        height: auto;
+    }
+
+    footer{
+        margin-top: 10vh;
+        padding: 10vh;
+        gap:6vh;
+    }
+}
