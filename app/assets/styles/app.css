@@ -1,6 +1,7 @@
 @import url('https://fonts.googleapis.com/css2?family=Akshar:wght@300..700&display=swap');
 @import url('https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400..700&display=swap');
 
+
 *{
     margin: 0;
     padding: 0;
@@ -31,6 +32,11 @@ header{
     background-color: white;
 }
 
+.logo{
+    display: flex;
+    justify-content: center;
+}
+
 .btn-reserver{
     padding: 15px 25px;
     background-color: #7f5609a1;
@@ -39,11 +45,12 @@ header{
     letter-spacing: 1px;
     font-size: 1.2rem;
     border-radius: 10px;
+    text-decoration: none;
 }
 
 /* FOOTER */
 footer{
-    background-color: #7F5609;
+    background-color: #7f5609a1;
     display: flex;
     flex-direction: column;
     align-items: center;
