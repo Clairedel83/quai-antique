@@ -1,0 +1,45 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Reservation index{% endblock %}
+
+{% block body %}
+    <h1>Reservation index</h1>
+
+    <table class="table">
+        <thead>
+            <tr>
+                <th>Id</th>
+                <th>DateVisite</th>
+                <th>NombreCouverts</th>
+                <th>Nom</th>
+                <th>Prenom</th>
+                <th>Email</th>
+                <th>Telephone</th>
+                <th>actions</th>
+            </tr>
+        </thead>
+        <tbody>
+        {% for reservation in reservations %}
+            <tr>
+                <td>{{ reservation.id }}</td>
+                <td>{{ reservation.dateVisite ? reservation.dateVisite|date('Y-m-d') : '' }}</td>
+                <td>{{ reservation.nombreCouverts }}</td>
+                <td>{{ reservation.nom }}</td>
+                <td>{{ reservation.prenom }}</td>
+                <td>{{ reservation.email }}</td>
+                <td>{{ reservation.telephone }}</td>
+                <td>
+                    <a href="{{ path('app_reservation_crud_show', {'id': reservation.id}) }}">show</a>
+                    <a href="{{ path('app_reservation_crud_edit', {'id': reservation.id}) }}">edit</a>
+                </td>
+            </tr>
+        {% else %}
+            <tr>
+                <td colspan="8">no records found</td>
+            </tr>
+        {% endfor %}
+        </tbody>
+    </table>
+
+    <a href="{{ path('app_reservation_crud_new') }}">Create new</a>
+{% endblock %}
