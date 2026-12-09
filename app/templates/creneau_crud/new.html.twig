@@ -1,0 +1,11 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}New Creneau{% endblock %}
+
+{% block body %}
+    <h1>Create new Creneau</h1>
+
+    {{ include('creneau_crud/_form.html.twig') }}
+
+    <a href="{{ path('app_creneau_crud_index') }}">back to list</a>
+{% endblock %}
