@@ -1,0 +1,37 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Quai Antique{% endblock %}
+
+{% block main %}
+    <section class="accueil">
+        <div class="popup">
+            <h1>QUAI ANTIQUE</h1>
+            <img src="{{ asset('images/Blason_Savoie 1.png') }}" alt="Blason de la Savoie">
+            <h2>Arnaud Michant</h2>
+        </div>
+    </section>
+
+    <section class="presentation">
+        <div class="img-content">
+            <img src="{{ asset('images/arnaud_michant.png') }}" alt="Arnaud Michant, chef étoilé.">
+        </div>
+
+        <div class="text-content">
+            <p>Le Chef Arnaud Michant cultive une passion profonde pour les produits d'exception et pour les femmes et les hommes qui les façonnent. Inspiré par la richesse des terroirs savoyards, il met en lumière des ingrédients d'exception, sélectionnés avec exigence auprès d'artisans locaux. Attaché au respect du terroir et des saisons, il compose une cuisine d'auteur, sincère et exigeante, où la justesse du goût prime sur l'artifice.</p>
+            
+            <p>C'est dans cet esprit qu'il a choisi d'ouvrir son troisième restaurant en Savoie, département qui l'inspire tant. Installé à Chambéry, Le Quai Antique offre, au déjeuner comme au dîner, une expérience gastronomique d'exception, portée par une cuisine précise, élégante et profondément ancrée dans le respect du produit, des saisons et du savoir-faire artisanal. Chaque assiette raconte une histoire de goût et de savoir-faire. </p>
+        </div>
+    </section>
+
+    <section class="cuisine">
+        <div class="img-content">
+            <img src="{{ asset('images/plat_typique.png') }}" alt="Plat emblématique de Quai Antique" id="plat">
+        </div>
+
+        <div class="text-content">
+            <h3>Une cuisine délicate et sincère</h3>
+
+            <p>Le chef Arnaud Michant propose une gastronomie à l’identité locale qui célèbre et valorise le terroir savoyard. Passionné par sa région natale, ses paysages et ses produits, il présente une cuisine créative centrée sur l'essentiel... le produit ! Toujours admiratif du travail des producteurs, il cherche aujourd’hui à leur rendre hommage à travers ses créations culinaires.</p>
+        </div>
+    </section>
+{% endblock %}
