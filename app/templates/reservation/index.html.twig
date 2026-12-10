@@ -1,0 +1,58 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Quai Antique{% endblock %}
+
+{% block main %}
+    <section class="accueil reservation">
+        <div class="formulaire">
+            <h3>Réserver une table</h3>
+            {{ form_start(reservationForm) }}
+            {{ form_errors(reservationForm) }}
+                <div class="formulaire-flex">
+                    <div class="data">
+                        {{ form_label(reservationForm.nombreCouverts) }}
+                        {{ form_widget(reservationForm.nombreCouverts) }}
+                        {{ form_errors(reservationForm.nombreCouverts) }}
+                    </div>
+                    <div class="data">
+                        {{ form_label(reservationForm.dateVisite) }}
+                        {{ form_widget(reservationForm.dateVisite) }}
+                        {{ form_errors(reservationForm.dateVisite) }}
+                    </div>
+                    <div class="data">
+                        {{ form_label(reservationForm.creneau) }}
+                        {{ form_widget(reservationForm.creneau) }}
+                        {{ form_errors(reservationForm.creneau) }}
+                    </div>
+
+                    <div class="line"><hr></div>
+
+                    <div class="data">
+                        {{ form_label(reservationForm.nom) }}
+                        {{ form_widget(reservationForm.nom) }}
+                        {{ form_errors(reservationForm.nom) }}
+                    </div>                
+                    <div class="data">
+                        {{ form_label(reservationForm.prenom) }}
+                        {{ form_widget(reservationForm.prenom) }}
+                        {{ form_errors(reservationForm.prenom) }}
+                    </div>
+                    <div class="data">
+                        {{ form_label(reservationForm.email) }}
+                        {{ form_widget(reservationForm.email) }}
+                        {{ form_errors(reservationForm.email) }}
+                    </div>
+                    <div class="data">
+                        {{ form_label(reservationForm.telephone) }}
+                        {{ form_widget(reservationForm.telephone) }}
+                        {{ form_errors(reservationForm.telephone) }}
+                    </div>
+                </div>
+                <div class="data data_alert">
+                    <p><span class="alert_inscription">Tous les champs de ce formulaire sont obligatoires.</span></p>
+                </div>
+                {{ form_widget(reservationForm.submit) }}
+            {{ form_end(reservationForm) }}
+        </div>
+    </section>
+{% endblock %}
