@@ -5,6 +5,7 @@
         <title>{% block title %}Welcome!{% endblock %}</title>
         <link rel="icon" type="'image/svg+xml" href="{{ asset('images/utensils-solid-full.svg') }}" media="(prefers-color-scheme: dark)">
         <link rel="icon" type="'image/svg+xml" href="{{ asset('images/utensils-solid-full (1).svg') }}" media="(prefers-color-scheme: light)">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
         {% block stylesheets %}
         {% endblock %}
 
@@ -22,11 +23,14 @@
 
     <body>
         <header>
-            <div class="logo">
-                <img src="{{ asset('images/logo.png') }}" alt="Logo de Quai Antique">
-            </div>
+            <a href="{{ path('app_home') }}" class="logo">
+                <h4>QUAI ANTIQUE</h4>
+                <img src="{{ asset('images/Blason_Savoie 1.png') }}">
+                <h5>Arnaud Michant</h5>
+            </a>
 
-            <a href="" aria-label="Réserver une table" class="btn-reserver">Réserver</a>
+            {% block btn %}{% endblock %}
+            
         </header>
 
         <main>
@@ -35,7 +39,9 @@
         
         <footer>
             <div class="logo">
-                <img src="{{ asset('images/logo_blanc.png') }}" alt="Logo de Quai Antique">
+                <h4>QUAI ANTIQUE</h4>
+                <img src="{{ asset('images/Blason_Savoie 1.png') }}">
+                <h5>Arnaud Michant</h5>
             </div>
 
             <div class="footer_content">
