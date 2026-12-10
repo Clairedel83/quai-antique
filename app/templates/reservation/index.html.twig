@@ -2,6 +2,8 @@
 
 {% block title %}Quai Antique{% endblock %}
 
+{% block importmap %}{{ importmap(['app', 'reservation']) }}{% endblock %}
+
 {% block main %}
     <section class="accueil reservation">
         <div class="formulaire">
@@ -9,11 +11,6 @@
             {{ form_start(reservationForm) }}
             {{ form_errors(reservationForm) }}
                 <div class="formulaire-flex">
-                    <div class="data">
-                        {{ form_label(reservationForm.nombreCouverts) }}
-                        {{ form_widget(reservationForm.nombreCouverts) }}
-                        {{ form_errors(reservationForm.nombreCouverts) }}
-                    </div>
                     <div class="data">
                         {{ form_label(reservationForm.dateVisite) }}
                         {{ form_widget(reservationForm.dateVisite) }}
@@ -24,6 +21,17 @@
                         {{ form_widget(reservationForm.creneau) }}
                         {{ form_errors(reservationForm.creneau) }}
                     </div>
+                    <div>
+                        <div class="infoNombre" id="texte">
+                            <p>Il reste <span id="messageCapaciteRestante" aria-live="polite"></span> places à cet horaire.</p>
+                        </div>
+                        <div class="data">
+                            {{ form_label(reservationForm.nombreCouverts) }}
+                            {{ form_widget(reservationForm.nombreCouverts) }}
+                            {{ form_errors(reservationForm.nombreCouverts) }}
+                        </div>
+                    </div>
+
 
                     <div class="line"><hr></div>
 
