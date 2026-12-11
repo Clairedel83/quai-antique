@@ -2,12 +2,14 @@
 
 namespace App\Controller;
 
+use App\Entity\Creneau;
 use App\Entity\Reservation;
 use App\Form\ReservationType;
 use App\Repository\CreneauRepository;
 use App\Repository\ReservationRepository;
 use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
+use Symfony\Component\Form\FormError;
 use Symfony\Component\HttpFoundation\JsonResponse;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
@@ -37,7 +39,7 @@ final class ReservationController extends AbstractController
         // prépare la liste à envoyer à JS
         $infosCreneau = [];
 
-        foreach($creneaux as $creneau) {
+        foreach ($creneaux as $creneau) {
             // récupère les réservations de ce créneau à cette date précise
             $reservations = $reservationRepository->findBy([
                 'creneau' => $creneau,
@@ -68,7 +70,7 @@ final class ReservationController extends AbstractController
 
 
     #[Route('/reservation', name: 'app_reservation')]
-    public function index(Request $request, EntityManagerInterface $entityManager): Response
+    public function index(Request $request, EntityManagerInterface $entityManager, ReservationRepository $reservationRepository): Response
     {
         // crée une nouvelle réservation
         $reservation = new Reservation();
@@ -79,15 +81,62 @@ final class ReservationController extends AbstractController
         // récupère les données saisies par l'utilisateur
         $form->handleRequest($request);
 
-        // met à jour la BDD
-        if($form->isSubmitted() && $form->isValid()){
-            $entityManager->persist($reservation);
-            $entityManager->flush();
 
-            $this->addFlash(
-                'success',
-                'Votre réservation a bien été envoyée à notre équipe.'
-            );
+        // met à jour la BDD
+        if ($form->isSubmitted() && $form->isValid()) {
+            // RECUPERE LES ELEMENTS
+            // récupère la date et l'heure de réservation souhaitée + le nombre de couverts
+            $dateVisite = $reservation->getDateVisite();
+            $creneau = $reservation->getCreneau();
+            $nombreCouverts = $reservation->getNombreCouverts();
+
+            // N donne le jour de la semaine (lundi = 1, dimanche = 7).
+            $jourSemaine = (int) $dateVisite->format('N');
+
+            // VERIFIE QUE LE CRENEAU CORRESPOND AU JOUR DE LA DATE CHOISIE et que le nombre de couverts est au moins de 1
+            if ($creneau->getJourSemaine() !== $jourSemaine) {
+                $form->get('creneau')->addError(
+                    new FormError('Cet horaire ne correspond pas au jour choisi.')
+                );
+            } elseif ($nombreCouverts < 1) {
+                $form->get('nombreCouverts')->addError(
+                    new FormError('Veuillez réserver au moins un couvert.')
+                );
+            } else {
+                // récupère les réservations de ce créneau à cette date précise
+                $reservations = $reservationRepository->findBy([
+                    'creneau' => $creneau,
+                    'dateVisite' => $dateVisite,
+                ]);
+
+                // RECALCUL DES PLACES RESTANTES POUR CE CRENEAU, A CETTE DATE
+                $reservationsEffectuees = 0;
+
+                // pour chaque réservation effectuée, ajoute le nombre de couverts au total
+                foreach ($reservations as $reservationExistante) {
+                    $reservationsEffectuees += $reservationExistante->getNombreCouverts();
+                }
+
+                $capaciteMax = $creneau->getCapaciteMax();
+                $capaciteRestante = $capaciteMax - $reservationsEffectuees;
+
+                // S'il n'y a plus assez de places restantes, redirige SINON enregistre la réservation
+                if ($capaciteRestante < $nombreCouverts) {
+                    $form->get('nombreCouverts')->addError(
+                        new FormError('Il ne reste plus assez de places à cet horaire.')
+                    );
+                } else {
+                    $entityManager->persist($reservation);
+                    $entityManager->flush();
+
+                    $this->addFlash(
+                        'success',
+                        'Votre réservation a bien été envoyée à notre équipe.'
+                    );
+
+                    return $this->redirectToRoute('app_reservation');
+                }
+            }
         }
 
         return $this->render('reservation/index.html.twig', [

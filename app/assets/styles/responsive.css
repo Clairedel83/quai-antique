@@ -31,16 +31,18 @@
     }
 
     .popup img{
-        width: 4%;
+        width: 2rem;
+        height: auto;
     }
 
     .presentation, .cuisine{
         display: grid;
         grid-template-columns: repeat(2, 1fr);
+        margin-top: 20vh;
     }
 
-    .cuisine {
-        margin-top: 20vh;
+    .cuisine{
+        margin-bottom: 20vh;
     }
 
     .text-content p{
@@ -54,7 +56,6 @@
     }
 
     footer{
-        margin-top: 10vh;
         padding: 10vh;
         gap:6vh;
     }

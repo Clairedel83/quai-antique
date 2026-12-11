@@ -14,14 +14,31 @@ dateVisite.min = today;
 // affichage des horaires disponibles en fonction de la date choisie
 let heure = document.querySelector('#reservation_creneau');
 
+// désactive l'input du nombre de couverts tant que l'heure est ''
+nombreCouverts.disabled = heure.value === '';
+
+// Sur un formulaire vide, aucun horaire ne peut encore être choisi.
+if (dateVisite.value === '') {
+    heure.replaceChildren(new Option('Choisissez d’abord une date', ''));
+    heure.disabled = true;
+}
+
 dateVisite.addEventListener('change', async () => {
-    let dateChoisie = dateVisite.value;
+    const dateChoisie = dateVisite.value;
     
-    // si l'utilisateur change de choix, remet à 0 les horaires
-    if(dateVisite != dateChoisie){
-        heure.value = '';
-        nombreCouverts.value = '';
-        message.style.display = 'none';
+    // Retire les horaires de l'ancienne date et bloque le menu.
+    heure.replaceChildren(new Option('Choisissez d’abord une date', ''));
+    heure.disabled = true;
+
+    // vide le nombre de couverts et désactive le champ
+    nombreCouverts.value = '';
+    nombreCouverts.disabled = true;
+    nombreCouverts.removeAttribute('max');
+message.style.display = 'none';
+
+    // Si la date est vide, le menu reste bloqué et le fetch est sauté.
+    if (dateChoisie === '') {
+        return;
     }
 
     // JS interroge Symfony pour obtenir les créneaux issus de la BDD
@@ -52,6 +69,9 @@ dateVisite.addEventListener('change', async () => {
             option.dataset.capaciteRestante = String(horaire.capaciteRestante);
             heure.add(option);
         }
+        
+        // Active le menu seulement si Symfony a renvoyé au moins un horaire.
+        heure.disabled = horaires.length === 0;
 
     } catch(erreur){
         console.error(erreur);
@@ -68,6 +88,9 @@ const messageCapaciteRestante = document.querySelector('#messageCapaciteRestante
 heure.addEventListener('change', async () => {
     if(heure.value == ''){
         message.style.display = 'none';
+        nombreCouverts.value = '';
+        nombreCouverts.removeAttribute('max');
+        nombreCouverts.disabled = true;
         return;
     }
 
@@ -79,8 +102,10 @@ heure.addEventListener('change', async () => {
     messageCapaciteRestante.textContent = heureSelectionnee.dataset.capaciteRestante;
 
     // ------------ MISE A JOUR DU NOMBRE DE COUVERTS --------------
-    nombreCouverts.min = '1';
     nombreCouverts.max = heureSelectionnee.dataset.capaciteRestante;
+
+    // Le champ s’active s’il reste des places et reste bloqué si le créneau est complet
+    nombreCouverts.disabled = Number(heureSelectionnee.dataset.capaciteRestante) <= 0;
 
 })
 
