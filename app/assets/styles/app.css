@@ -48,7 +48,7 @@ header{
 
 .btn-reserver{
     padding: 8px 15px;
-    background-color: #7f5609a1;
+    background-color: #7f5609;
     box-shadow: 0 4px 10px rgba(0, 0, 0, 0.25);
     color:white;
     text-transform:uppercase;
@@ -56,6 +56,13 @@ header{
     font-size: 1rem;
     border-radius: 10px;
     text-decoration: none;
+    transition: 0.2s ease;
+    cursor:pointer;
+}
+
+.btn-reserver:hover{
+    background-color: #99680cc4;
+    box-shadow: none;
 }
 
 /* FOOTER */
@@ -65,7 +72,7 @@ footer{
     flex-direction: column;
     align-items: center;
     gap:2vh;
-    padding: 2vh;
+    padding: 4vh;
     color:white;
 }
 
@@ -140,6 +147,25 @@ h5{
 p{
     font-size: 1rem;
     font-weight: 200;
+}
+
+/* Flash alert */
+.alert{
+    font-weight: 350;
+    letter-spacing: 0.3px;
+    font-size:14px;
+    line-height:1.75;
+    padding: 1vh 1vw;
+}
+
+.alert-success{
+    color:green;
+    background-color: rgba(72, 158, 72, 0.342);
+}
+
+.alert-warning{
+    color:red;
+    background-color: rgba(248, 74, 74, 0.61);
 }
 
 /* SECTION ACCUEIL */
@@ -273,12 +299,15 @@ p{
 
 .infoNombre{
     display: none;
-    color:red;
+    background: #7f5609ca;
+    color:white;
     font-size: 0.8rem ;
     font-weight: 300;
+    margin: 1vh 0;
+    padding: 2px;
 }
 
-.alert_inscription, .infoNombre p{
+.alert_inscription{
     color:red;
-    font-size: 0.8rem ;
+    font-size: 1rem;
 }
