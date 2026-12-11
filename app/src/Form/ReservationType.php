@@ -25,6 +25,7 @@ class ReservationType extends AbstractType
         $builder
             ->add('dateVisite', DateType::class, [
                 'label' => 'Date de la réservation :',
+                'input' => 'datetime_immutable',
                  'constraints' => [
                     new Assert\NotBlank(
                         message : 'Veuillez renseigner la date souhaitée.'
@@ -49,6 +50,9 @@ class ReservationType extends AbstractType
                         message : 'Veuillez renseigner le nombre de couverts.'
                     )
                 ],
+                'attr' => [
+                    'min' => 1,
+                ]
             ])
 
             ->add('nom', TextType::class, [
