@@ -232,10 +232,7 @@ p{
     margin-bottom: 1vh;
 }
 
-.alert_inscription{
-    color:red;
-    font-size: 0.8rem;
-}
+
 
 .data_alert{
     margin-top: 3vh;    
@@ -268,4 +265,20 @@ p{
 
 .formulaire input::placeholder{
     font-family: "Akshar", sans-serif;
+}
+
+#reservation_nombreCouverts{
+    width:20%;
+}
+
+.infoNombre{
+    display: none;
+    color:red;
+    font-size: 0.8rem ;
+    font-weight: 300;
+}
+
+.alert_inscription, .infoNombre p{
+    color:red;
+    font-size: 0.8rem ;
 }
