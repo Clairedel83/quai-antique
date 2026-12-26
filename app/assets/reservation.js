@@ -34,7 +34,7 @@ dateVisite.addEventListener('change', async () => {
     nombreCouverts.value = '';
     nombreCouverts.disabled = true;
     nombreCouverts.removeAttribute('max');
-message.style.display = 'none';
+    message.style.display = 'none';
 
     // Si la date est vide, le menu reste bloqué et le fetch est sauté.
     if (dateChoisie === '') {
