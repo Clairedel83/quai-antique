@@ -37,4 +37,46 @@
             <p>Le chef Arnaud Michant propose une gastronomie à l’identité locale qui célèbre et valorise le terroir savoyard. Passionné par sa région natale, ses paysages et ses produits, il présente une cuisine créative centrée sur l'essentiel... le produit ! Toujours admiratif du travail des producteurs, il cherche aujourd’hui à leur rendre hommage à travers ses créations culinaires.</p>
         </div>
     </section>
+
+<section class="galerie-chef" aria-labelledby="titre-galerie-chef">
+    <h3 id="titre-galerie-chef">Les incontournables du chef</h3>
+
+    <div class="galerie-chef-cadre">
+        <div class="galerie-chef-piste" id="galerie-chef-piste" role="region" aria-label="Photos des plats" tabindex="0">
+            {% set nomsPlats = [
+                'Bouchée du chef aux légumes du marché',
+                'Risotto crémeux aux herbes fraîches',
+                'Tarte fine aux champignons des bois',
+                'Filet doré et légumes de saison',
+                'Gratin savoyard au reblochon',
+                'Poire rôtie et crumble aux noisettes'
+            ] %}
+
+            {% for nom in nomsPlats %}
+                <div class="galerie-chef-carte">
+                    <img src="{{ asset('images/plat' ~ loop.index ~ '.webp') }}"
+                        alt="{{ nom }}"
+                        title="{{ nom }}">
+                </div>
+            {% endfor %}
+        </div>
+
+        <button type="button" class="galerie-chef-fleche galerie-chef-precedent"
+                aria-label="Reculer dans la galerie"
+                aria-controls="galerie-chef-piste" hidden>
+            <span aria-hidden="true">‹</span>
+        </button>
+
+        <button type="button" class="galerie-chef-fleche galerie-chef-suivant"
+                aria-label="Avancer dans la galerie"
+                aria-controls="galerie-chef-piste" hidden>
+            <span aria-hidden="true">›</span>
+        </button>
+    </div>
+
+    <div class="galerie-chef-reperes" role="group"
+         aria-label="Choisir une position dans la galerie"></div>
+</section>
+
+
 {% endblock %}

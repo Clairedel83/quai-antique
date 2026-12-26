@@ -1,8 +1,7 @@
-@import url('https://fonts.googleapis.com/css2?family=Akshar:wght@300..700&display=swap');
-@import url('https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400..700&display=swap');
+@import url("https://fonts.googleapis.com/css2?family=Akshar:wght@300..700&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400..700&display=swap");
 
-
-*{
+* {
     margin: 0;
     padding: 0;
     box-sizing: border-box;
@@ -16,264 +15,356 @@ html::-webkit-scrollbar {
     display: none;
 }
 
-
-body{
+body {
     font-family: "Akshar", sans-serif;
 }
 
 /* HEADER */
-header{
+header {
     display: flex;
     justify-content: space-between;
     align-items: center;
     padding: 1vh 2vw;
     box-shadow: 0 4px 4px rgba(0, 0, 0, 0.25);
-    position:sticky;
-    top:0;
+    position: sticky;
+    top: 0;
+    z-index: 10;
     background-color: white;
 }
 
-.logo{
+.logo {
     display: flex;
     justify-content: center;
     align-items: center;
-    color:#7F5609;
-    gap:1.5vw;
+    color: #7f5609;
+    gap: 1.5vw;
     text-decoration: none;
 }
 
-.logo img{
+.logo img {
     height: 1.5rem;
 }
 
-.btn-reserver{
+.btn-reserver {
     padding: 8px 15px;
     background-color: #7f5609;
     box-shadow: 0 4px 10px rgba(0, 0, 0, 0.25);
-    color:white;
-    text-transform:uppercase;
+    color: white;
+    text-transform: uppercase;
     letter-spacing: 1px;
     font-size: 1rem;
     border-radius: 10px;
     text-decoration: none;
     transition: 0.2s ease;
-    cursor:pointer;
+    cursor: pointer;
 }
 
-.btn-reserver:hover{
+.btn-reserver:hover {
     background-color: #99680cc4;
     box-shadow: none;
 }
 
 /* FOOTER */
-footer{
+footer {
     background-color: #7f5609a1;
     display: flex;
     flex-direction: column;
     align-items: center;
-    gap:2vh;
+    gap: 2vh;
     padding: 4vh;
-    color:white;
+    color: white;
 }
 
-footer .logo{
-    color:white;
+footer .logo {
+    color: white;
 }
 
-.footer_content{
+.footer_content {
     display: flex;
-    gap:8vw;
+    gap: 8vw;
     padding: 2vh 6vw;
 }
 
-.infos, .horaires{
+.infos,
+.horaires {
     display: flex;
     flex-direction: column;
-    gap:1vh;
+    gap: 1vh;
 }
 
-.infos_content img{
+.infos_content img {
     height: 1rem;
 }
 
-.infos_content, .infos_content a{
-    color:white;
+.infos_content,
+.infos_content a {
+    color: white;
     line-height: 1.5;
     text-decoration: none;
 }
 
-.infos_content{
+.infos_content {
     display: flex;
-    gap:1vw;
+    gap: 1vw;
 }
 
 /* TITLES */
 
-h1{
+h1 {
     font-size: 6rem;
-    color:white;
-    text-shadow: 0 4px 4px rgba(0, 0, 0, 0.10);
+    color: white;
+    text-shadow: 0 4px 4px rgba(0, 0, 0, 0.1);
     font-weight: 100;
     line-height: 1;
     text-align: center;
 }
 
-h2{
+h2 {
     font-family: "Dancing Script", cursive;
     font-size: 3rem;
-    color:white;
+    color: white;
     font-weight: 200;
 }
 
-h3{
+h3 {
     font-size: 1.8rem;
-    color:#7F5609;
+    color: #7f5609;
     font-weight: 200;
     text-transform: uppercase;
 }
 
-h4{
+h4 {
     letter-spacing: 1px;
     font-size: 1.2rem;
     font-weight: 200;
 }
 
-h5{
+h5 {
     font-family: "Dancing Script", cursive;
-    font-size:1rem;
+    font-size: 1rem;
     font-weight: 200;
 }
 
-p{
+p {
     font-size: 1rem;
     font-weight: 200;
 }
 
 /* Flash alert */
-.alert{
+.alert {
     font-weight: 350;
     letter-spacing: 0.3px;
-    font-size:14px;
-    line-height:1.75;
+    font-size: 14px;
+    line-height: 1.75;
     padding: 1vh 1vw;
 }
 
-.alert-success{
-    color:green;
+.alert-success {
+    color: green;
     background-color: rgba(72, 158, 72, 0.342);
 }
 
-.alert-warning{
-    color:red;
+.alert-warning {
+    color: red;
     background-color: rgba(248, 74, 74, 0.61);
 }
 
 /* SECTION ACCUEIL */
 
-.accueil{
+.accueil {
     height: 100vh;
     background-image: url(/images/salle_reception.png);
-    background-size : cover;
-    background-repeat:no-repeat;
-    background-position:20%;
+    background-size: cover;
+    background-repeat: no-repeat;
+    background-position: 20%;
 }
 
-.popup{
+.popup {
     display: flex;
     flex-direction: column;
     justify-content: center;
     align-items: center;
     padding-top: 20vh;
-    gap:2vh;
+    gap: 2vh;
 }
 
-.popup img{
+.popup img {
     width: 8%;
     height: auto;
 }
 
 /* SECTION PRESENTATION */
 
-.presentation, .cuisine{
+.presentation,
+.cuisine {
     display: flex;
     flex-direction: column;
     align-items: center;
     margin: 10vh 10vw;
-    gap:4vh;
+    gap: 4vh;
 }
 
-.img-content{
+.img-content {
     border-radius: 10px;
     display: flex;
     justify-content: center;
 }
 
-.text-content{
+.text-content {
     display: flex;
     flex-direction: column;
-    gap:2vh;
+    gap: 2vh;
 }
 
-.text-content p{
+.text-content p {
     font-size: 1rem;
-    line-height:1.5;
-    color:#7F5609;
+    line-height: 1.5;
+    color: #7f5609;
     text-align: justify;
 }
 
 /* SECTION CUISINE */
 
-#plat, #chef{
-    width:60%;
+#plat,
+#chef {
+    width: 60%;
     height: auto;
 }
 
-.text-content h3{
+.text-content h3 {
     text-align: center;
 }
 
+/* GALERIE DES PLATS */
+
+.galerie-chef {
+    margin: 10vh 10vw;
+}
+
+.galerie-chef h3 {
+    margin-bottom: 4vh;
+    text-align: center;
+}
+
+.galerie-chef-cadre {
+    position: relative;
+}
+
+.galerie-chef-piste {
+    position: relative;
+    display: flex;
+    gap: 12px;
+    overflow-x: auto;
+    border-radius: 10px;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+}
+
+.galerie-chef-piste::-webkit-scrollbar {
+    display: none;
+}
+
+.galerie-chef-carte {
+    flex: 0 0 100%;
+    min-width: 0;
+    aspect-ratio: 3 / 2;
+    border-radius: 10px;
+    overflow: hidden;
+    scroll-snap-align: start;
+}
+
+.galerie-chef-carte img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.galerie-chef-fleche {
+    display: none;
+}
+
+.galerie-chef-reperes {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    margin-top: 12px;
+}
+
+.galerie-chef-point {
+    display: grid;
+    place-items: center;
+    width: 32px;
+    height: 32px;
+    border: 0;
+    background: transparent;
+    cursor: pointer;
+}
+
+.galerie-chef-point::before {
+    content: "";
+    width: 10px;
+    height: 10px;
+    border: 1px solid #7f5609;
+    border-radius: 50%;
+}
+
+.galerie-chef-point[aria-current="true"]::before {
+    background-color: #7f5609;
+}
+
+.galerie-chef button:focus-visible,
+.galerie-chef-piste:focus-visible {
+    outline: 2px solid #7f5609;
+    outline-offset: 3px;
+}
+
+.galerie-chef [hidden] {
+    display: none;
+}
+
+
+
 /* PAGE RESERVATION */
-.reservation{
+.reservation {
     display: flex;
     justify-content: center;
     align-items: center;
 }
 
-.formulaire{
+.formulaire {
     background-color: rgba(255, 255, 255, 0.815);
     border-radius: 20px;
     padding: 4vh 5vw;
     display: flex;
     flex-direction: column;
-    gap:2vh;
-    color: #7F5609;
+    gap: 2vh;
+    color: #7f5609;
 }
-.formulaire h3{
+.formulaire h3 {
     text-align: center;
 }
 
-.data{
+.data {
     display: flex;
-    gap:1vw;
+    gap: 1vw;
     margin-bottom: 1vh;
 }
 
-
-
-.data_alert{
-    margin-top: 3vh;    
+.data_alert {
+    margin-top: 3vh;
 }
 
-.data label{
+.data label {
     font-weight: 200;
 }
 
-.line{
+.line {
     margin: 3vh 0;
-    color: #7F5609;
+    color: #7f5609;
 }
 
-#reservation_submit{
+#reservation_submit {
     letter-spacing: 1px;
     font-size: 1rem;
     font-family: "Akshar", sans-serif;
@@ -281,7 +372,7 @@ p{
     display: block;
     width: fit-content;
     margin-inline: auto;
-    border:none;
+    border: none;
     box-shadow: 0 4px 10px rgba(0, 0, 0, 0.25);
 }
 
@@ -289,25 +380,65 @@ p{
     outline: 1px solid #7f5609b0;
 }
 
-.formulaire input::placeholder{
+.formulaire input::placeholder {
     font-family: "Akshar", sans-serif;
 }
 
-#reservation_nombreCouverts{
-    width:20%;
+#reservation_nombreCouverts {
+    width: 20%;
 }
 
-.infoNombre{
+.infoNombre {
     display: none;
     background: #7f5609ca;
-    color:white;
-    font-size: 0.8rem ;
+    color: white;
+    font-size: 0.8rem;
     font-weight: 300;
     margin: 1vh 0;
     padding: 2px;
 }
 
-.alert_inscription{
-    color:red;
+.alert_inscription {
+    color: red;
     font-size: 1rem;
+}
+
+
+@media (min-width: 768px) {
+    .galerie-chef-piste {
+        gap: 16px;
+    }
+
+    .galerie-chef-carte {
+        flex-basis: 38%;
+    }
+
+    .galerie-chef-fleche {
+        position: absolute;
+        top: 50%;
+        transform: translateY(-50%);
+        display: grid;
+        place-items: center;
+        width: 44px;
+        height: 44px;
+        border: 1px solid #7f5609;
+        border-radius: 50%;
+        background-color: white;
+        color: #7f5609;
+        font: 2rem / 1 "Akshar", sans-serif;
+        cursor: pointer;
+    }
+
+    .galerie-chef-precedent {
+        left: 12px;
+    }
+
+    .galerie-chef-suivant {
+        right: 12px;
+    }
+
+    .galerie-chef-fleche:disabled {
+        opacity: 0.45;
+        cursor: default;
+    }
 }
