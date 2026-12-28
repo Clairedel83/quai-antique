@@ -1,0 +1,37 @@
+services:
+  server:
+    # Construit l’image avec le Dockerfile à la racine du projet.
+    build:
+      context: .
+
+    # Le port 8083 est accessible depuis le VPS pour le relais HTTPS.
+    ports:
+      - "127.0.0.1:8083:80"
+
+    environment:
+      # Démarre Symfony en production avec le débogage désactivé.
+      APP_ENV: prod
+      APP_DEBUG: "0"
+
+      # Compose récupère ces valeurs dans le fichier d’environnement du VPS.
+      APP_SECRET: "${APP_SECRET:?APP_SECRET est requis}"
+      DATABASE_URL: "${DATABASE_URL:?DATABASE_URL est requise}"
+
+  mysql:
+    # MySQL est accessible à Symfony via le nom du service `mysql`.
+    image: mysql:8.4
+
+    environment:
+      # Ces variables servent à créer la base et ses utilisateurs
+      # au premier démarrage, lorsque le volume est vide.
+      MYSQL_DATABASE: quai_antique
+      MYSQL_USER: quai_antique
+      MYSQL_PASSWORD: "${MYSQL_PASSWORD:?MYSQL_PASSWORD est requis}"
+      MYSQL_ROOT_PASSWORD: "${MYSQL_ROOT_PASSWORD:?MYSQL_ROOT_PASSWORD est requis}"
+
+    # Conserve les créneaux et les réservations si le conteneur est recréé.
+    volumes:
+      - mysql_data:/var/lib/mysql
+
+volumes:
+  mysql_data:
