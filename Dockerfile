@@ -19,6 +19,20 @@ RUN sed -i \
 
 WORKDIR /var/www/html
 
-COPY ./app /var/www/html
+# Copie le code Symfony dans l’image et prépare un dossier var accessible à Apache.
+COPY --chown=www-data:www-data ./app/ /var/www/html/
+RUN mkdir -p var && chown www-data:www-data var
 
 USER www-data
+
+# Installe les dépendances de production à partir de composer.lock.
+RUN composer install --no-dev --no-interaction --prefer-dist --optimize-autoloader --no-scripts
+
+# Prépare les ressources publiques dans l’image de production.
+RUN export APP_ENV=prod APP_DEBUG=0 \
+    # Copie dans public/ les ressources fournies par les bundles Symfony
+    && php bin/console assets:install public \
+    # Télécharge les dépendances JavaScript déclarées dans importmap.php
+    && php bin/console importmap:install \
+    # Génère les fichiers CSS et JS versionnés dans public/assets/ pour qu’Apache puisse les servir en production
+    && php bin/console asset-map:compile
