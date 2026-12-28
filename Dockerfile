@@ -7,6 +7,10 @@ RUN apt-get update \
 
 RUN mv "$PHP_INI_DIR/php.ini-production" "$PHP_INI_DIR/php.ini"
 
+# Rend les variables du conteneur accessibles à Symfony sous Apache.
+RUN printf '%s\n' 'variables_order = "EGPCS"' \
+    > "$PHP_INI_DIR/conf.d/zz-environment.ini"
+
 COPY --from=composer/composer:2-bin /composer /usr/local/bin/composer
 COPY --from=ghcr.io/symfony-cli/symfony-cli:latest /usr/local/bin/symfony /usr/local/bin/symfony
 
