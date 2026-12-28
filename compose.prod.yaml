@@ -17,6 +17,12 @@ services:
       APP_SECRET: "${APP_SECRET:?APP_SECRET est requis}"
       DATABASE_URL: "${DATABASE_URL:?DATABASE_URL est requise}"
 
+    networks:
+      default:
+      proxy_web:
+        aliases:
+          - quai-antique-web
+
   mysql:
     # MySQL est accessible à Symfony via le nom du service `mysql`.
     image: mysql:8.4
@@ -35,3 +41,7 @@ services:
 
 volumes:
   mysql_data:
+
+networks:
+  proxy_web:
+    external: true
